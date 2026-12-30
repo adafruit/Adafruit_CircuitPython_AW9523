@@ -236,12 +236,12 @@ class DigitalInOut:
 
     @property
     def direction(self) -> bool:
-        """The direction of the pin, either True for an input or
-        False for an output.
+        """The direction of the pin, either ``digitalio.Direction.INPUT`` or
+        ``digitalio.Direction.OUTPUT``.
         """
-        if _get_bit(self._aw.direction, self._pin):
-            return digitalio.Direction.INPUT
-        return digitalio.Direction.OUTPUT
+        if _get_bit(self._aw.directions, self._pin):
+            return digitalio.Direction.OUTPUT
+        return digitalio.Direction.INPUT
 
     @direction.setter
     def direction(self, val: bool) -> None:
